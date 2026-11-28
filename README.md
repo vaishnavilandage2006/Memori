@@ -1,186 +1,197 @@
-[![Memori Labs](https://images.memorilabs.ai/banner-dark-large.jpg)](https://memorilabs.ai/)
+# Memori – Persistent Memory for AI Agents
 
-<p align="center">
-  <strong>Memory from what agents do, not just what they say.</strong>
-</p>
+**Memory from what agents do, not just what they say.**
 
-<p align="center">
-  <i>Memori plugs into the software and infrastructure you already use. It is LLM, datastore and framework agnostic and seamlessly integrates into the architecture you've already designed.</i>
-</p>
+Memori is an open-source, LLM-agnostic memory layer that enables AI agents to remember conversations, actions, decisions, tool calls, and outcomes across sessions.
 
-<p align="center">
-  <strong>→ <a href="https://memorilabs.ai/docs/memori-cloud/">Memori Cloud</a></strong> — Zero config. Get an API key and start building in minutes.
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/15435" target="_blank"><img src="https://trendshift.io/api/badge/repositories/15435" alt="MemoriLabs%2FMemori | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-</p>
+It integrates seamlessly with your existing software and infrastructure without requiring changes to your application architecture. Memori is compatible with different LLMs, datastores, and agent frameworks.
 
-<p align="center"><a href="https://badge.fury.io/py/memori"><img src="https://badge.fury.io/py/memori.svg" alt="PyPI version"></a> <a href="https://www.npmjs.com/package/@memorilabs/memori"><img src="https://img.shields.io/npm/v/@memorilabs/memori.svg" alt="NPM version"></a> <a href="https://pepy.tech/projects/memori"><img src="https://static.pepy.tech/badge/memori" alt="Downloads"></a> <a href="https://opensource.org/license/apache-2-0"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License"></a> <a href="https://discord.gg/abD4eGym6v"><img src="https://img.shields.io/discord/1042405378304004156?logo=discord" alt="Discord"></a></p>
+## ✨ Why Memori?
 
-<p align="center">
-  <a href="https://github.com/MemoriLabs/Memori/stargazers">
-    <img src="https://img.shields.io/badge/⭐%20Give%20a%20Star-Support%20the%20project-orange?style=for-the-badge" alt="Give a Star">
-  </a>
-</p>
+- **Persistent Memory:** Retain context across multiple conversations and sessions.
+- **Agent-Native Memory:** Capture not only conversations but also tool calls, decisions, and execution outcomes.
+- **LLM Agnostic:** Works with multiple LLM providers.
+- **Framework Agnostic:** Supports popular agent frameworks.
+- **Flexible Storage:** Use Memori Cloud or connect your own database.
+- **Background Processing:** Memory augmentation happens in the background without adding latency to the main interaction.
+- **Easy Integration:** Integrate through SDKs, plugins, or MCP.
 
-<p align="center">
-  <strong>Choose memory that performs</strong>
-</p>
+## 🚀 Getting Started
 
+Choose the deployment option that best fits your needs.
 
+### 1. Memori Cloud
 
-[![Memori Labs](images/stats.png)](https://memorilabs.ai/benchmark)
+**Zero configuration. Start building in minutes.**
 
-<hr>
-
-## Getting Started
-
-### Installation
-
-<details>
-<summary><b>TypeScript SDK</b></summary>
+1. Sign up at [Memori Cloud](https://app.memorilabs.ai/).
+2. Generate your Memori API key.
+3. Set your API keys as environment variables.
+4. Integrate the Memori SDK into your application.
 
 ```bash
-npm install @memorilabs/memori
+export MEMORI_API_KEY=your_memori_api_key
+export OPENAI_API_KEY=your_openai_api_key
 ```
-</details>
 
-<details>
-<summary><b>Python SDK</b></summary>
+Documentation: [Memori Cloud Docs](https://memorilabs.ai/docs/memori-cloud/)
 
-```bash
-pip install memori
-```
-</details>
+### 2. Installation
 
-### Quickstart
+Memori provides SDKs for both Python and TypeScript.
 
-Sign up at [app.memorilabs.ai](https://app.memorilabs.ai), get a Memori API key, and start building. Full docs: [memorilabs.ai/docs/memori-cloud/](https://memorilabs.ai/docs/memori-cloud/).
+| SDK | Installation |
+|---|---|
+| Python | `pip install memori` |
+| TypeScript | `npm install memori` |
 
-Set `MEMORI_API_KEY` and your LLM API key (e.g. `OPENAI_API_KEY`), then:
+Refer to the official documentation for SDK-specific quickstarts and examples.
 
-<details>
-<summary><b>TypeScript SDK</b></summary>
+- [Python SDK](https://memorilabs.ai/docs/)
+- [TypeScript SDK](https://memorilabs.ai/docs/)
 
-```typescript
-import { OpenAI } from 'openai';
-import { Memori } from '@memorilabs/memori';
+### 3. Use Your Own Database (BYODB)
 
-// Requires MEMORI_API_KEY and OPENAI_API_KEY in your environment
-const client = new OpenAI();
-const mem = new Memori().llm
-  .register(client)
-  .attribution('user_123', 'support_agent');
+Memori also supports Bring Your Own Database (BYODB), allowing you to use your existing database infrastructure.
 
-async function main() {
-  await client.chat.completions.create({
-    model: 'gpt-4o-mini',
-    messages: [{ role: 'user', content: 'My favorite color is blue.' }],
-  });
-  // Conversations are persisted and recalled automatically in the background.
+Documentation: [Memori BYODB](https://memorilabs.ai/docs/memori-byodb/)
 
-  const response = await client.chat.completions.create({
-    model: 'gpt-4o-mini',
-    messages: [{ role: 'user', content: "What's my favorite color?" }],
-  });
-  // Memori recalls that your favorite color is blue.
-}
-```
-</details>
+For disposable development databases, explore the [TiDB Zero provisioning guide](https://memorilabs.ai/docs/memori-byodb/databases/tidb.mdx).
 
-<details>
-<summary><b>Python SDK</b></summary>
+## 🧠 Explore Your Memories
 
-```python
-from memori import Memori
-from openai import OpenAI
+The Memori Dashboard provides tools to manage and understand your AI agent's memory.
 
-# Requires MEMORI_API_KEY and OPENAI_API_KEY in your environment
-client = OpenAI()
-mem = Memori().llm.register(client)
+Available features:
 
-mem.attribution(entity_id="user_123", process_id="support_agent")
+- **Memories:** View stored memories and contextual information.
+- **Analytics:** Monitor memory usage and performance.
+- **Playground:** Experiment with memory and retrieval.
+- **API Keys:** Manage your API credentials.
 
-response = client.chat.completions.create(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "My favorite color is blue."}]
-)
-# Conversations are persisted and recalled automatically.
+Dashboard: [app.memorilabs.ai](https://app.memorilabs.ai/)
 
-response = client.chat.completions.create(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "What's my favorite color?"}]
-)
-# Memori recalls that your favorite color is blue.
-```
-</details>
+## 📊 LoCoMo Benchmark
 
-## Explore the Memories
+Memori was evaluated using the LoCoMo benchmark for long-conversation memory.
 
-Use the [Dashboard](https://app.memorilabs.ai) — Memories, Analytics, Playground, and API Keys.
+### Performance Results
 
-> [!TIP]
-> Want to use your own database? Check out docs for Memori BYODB here:
-> [https://memorilabs.ai/docs/memori-byodb/](https://memorilabs.ai/docs/memori-byodb/).
-> For disposable BYODB development databases, see the TiDB Zero provisioning
-> guide: [docs/memori-byodb/databases/tidb.mdx](docs/memori-byodb/databases/tidb.mdx).
+| Metric | Memori Performance |
+|---|---:|
+| Overall Accuracy | 87% |
+| Average Tokens per Query | 721 |
+| Context Footprint | 2.8% of full-context prompting |
 
-## LoCoMo Benchmark
+According to the reported benchmark results, Memori:
 
-Memori was evaluated on the LoCoMo benchmark for long-conversation memory and achieved **87% overall accuracy** while using an average of **721 tokens per query**. That is just **2.8% of the full-context footprint**, showing that structured memory can preserve reasoning quality without forcing large prompts into every request.
+- Outperformed Zep, LangMem, and Mem0 in the evaluated comparison.
+- Reduced prompt size by approximately 67% compared with Zep.
+- Reduced context cost by more than 36× compared with full-context prompting.
 
-Compared with other retrieval-based memory systems, Memori outperformed Zep, LangMem, and Mem0 while reducing prompt size by roughly **67% vs. Zep** and lowering context cost by more than **36x vs. full-context prompting**.
+For more information:
 
-Read the [benchmark overview](docs/memori-cloud/benchmark/overview.mdx), see the [results](docs/memori-cloud/benchmark/results.mdx), or download the [paper](https://arxiv.org/abs/2603.19935).
+- Benchmark Overview
+- Benchmark Results
+- Research Paper
 
-!["Memori's average accuracy along with the standard deviation"](images/benchmark.png)
+## 🔌 Integrations
 
-## OpenClaw (Persistent Memory for Your Gateway)
+Memori supports multiple ways to integrate persistent memory into your AI applications.
 
-By default, OpenClaw agents forget everything between sessions. The Memori plugin fixes that. It automatically captures structured memory from conversation and agent execution after each turn — including tool calls, decisions, and outcomes — and makes it available for agents to recall on demand.
+### 1. OpenClaw – Persistent Memory for Your Gateway
 
-No changes to your agent code or prompts are required. The plugin hooks into OpenClaw's lifecycle, so you get structured memory, agent-controlled recall, and Advanced Augmentation with a drop-in plugin.
+OpenClaw agents normally lose their context between sessions.
+
+The Memori OpenClaw plugin solves this by automatically capturing structured memories after each interaction, including:
+
+- Conversations
+- Tool calls
+- Decisions
+- Execution outcomes
+
+It integrates with the OpenClaw lifecycle and provides agent-controlled memory retrieval.
+
+**Installation:**
 
 ```bash
 openclaw plugins install @memorilabs/openclaw-memori
-openclaw plugins enable openclaw-memori
 
+openclaw plugins enable openclaw-memori
+```
+
+**Initialize Memori:**
+
+```bash
 openclaw memori init \
   --api-key "YOUR_MEMORI_API_KEY" \
   --entity-id "your-app-user-id" \
   --project-id "my-project"
+```
 
+Restart the gateway:
+
+```bash
 openclaw gateway restart
 ```
 
-For setup and configuration, see the [OpenClaw Quickstart](docs/memori-cloud/openclaw/quickstart.mdx). For architecture and lifecycle details, see the [OpenClaw Overview](docs/memori-cloud/openclaw/overview.mdx).
+Documentation:
+- OpenClaw Quickstart
+- OpenClaw Architecture Overview
 
-## Hermes Agent (Persistent Memory Provider)
+### 2. Hermes Agent – Persistent Memory Provider
 
-Memori also ships as a Hermes Agent memory provider. It captures completed conversations in the background and gives Hermes explicit `memori_recall` and `memori_recall_summary` tools for agent-controlled recall.
+Memori also provides a dedicated memory provider for Hermes Agent.
+
+It captures completed conversations in the background and provides explicit memory retrieval tools:
+
+- `memori_recall`
+- `memori_recall_summary`
+
+**Installation:**
 
 ```bash
 pip install hermes-memori
 hermes-memori install
+```
 
+Configure the memory provider:
+
+```bash
 hermes config set memory.provider memori
+```
+
+Set up environment variables:
+
+```bash
 HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+
 mkdir -p "$HERMES_HOME"
+
 echo "MEMORI_API_KEY=YOUR_MEMORI_API_KEY" >> "$HERMES_HOME/.env"
+
 echo "MEMORI_ENTITY_ID=your-app-user-id" >> "$HERMES_HOME/.env"
 ```
 
-`MEMORI_PROJECT_ID` is optional; when omitted, the provider uses Hermes' active project context for scoping.
+`MEMORI_PROJECT_ID` is optional. When omitted, the provider uses Hermes' active project context.
 
-For setup and configuration, see the [Hermes Quickstart](docs/memori-cloud/hermes/quickstart.mdx). For architecture and lifecycle details, see the [Hermes Overview](docs/memori-cloud/hermes/overview.mdx).
+Documentation:
+- Hermes Quickstart
+- Hermes Architecture Overview
 
-## MCP (Connect Your Agent in One Command)
+### 3. MCP – Model Context Protocol
 
-Your agent forgets everything between sessions. Memori fixes that. It remembers your stack, your conventions, and how you like things done so you stop repeating yourself.
+Memori supports MCP, allowing AI coding assistants to access persistent memory without requiring direct SDK integration.
 
-Works for solo developers and teams. Your agent learns coding patterns, reviewer preferences, and project conventions over time. For teams, that means shared context that new engineers pick up on day one instead of absorbing tribal knowledge over months.
+Supported clients include:
 
-If you use Claude Code, Cursor, Codex, Warp, or Antigravity, you can connect Memori with no SDK integration needed:
+- Claude Code
+- Cursor
+- Codex
+- Warp
+- Antigravity
+
+**Example: Claude Code Integration**
 
 ```bash
 claude mcp add --transport http memori https://api.memorilabs.ai/mcp/ \
@@ -189,180 +200,156 @@ claude mcp add --transport http memori https://api.memorilabs.ai/mcp/ \
   --header "X-Memori-Process-Id: claude-code"
 ```
 
-For Cursor, Codex, Warp, and other clients, see the [MCP client setup guide](docs/memori-cloud/mcp/client-setup.mdx).
+This enables agents to remember:
 
-## Attribution
+- Developer preferences
+- Coding conventions
+- Project architecture
+- Previous decisions
+- Team workflows
+- Reviewer preferences
 
-To get the most out of Memori, you want to attribute your LLM interactions to an entity (think person, place or thing; like a user) and a process (think your agent, LLM interaction or program).
+Documentation: MCP Client Setup Guide
 
-If you do not provide any attribution, Memori cannot make memories for you.
+## ⚙️ How Memori Works
 
-<details>
-<summary><b>TypeScript SDK</b></summary>
+Memori organizes memory using three levels of attribution.
 
-```typescript
-mem.attribution("12345", "my-ai-bot");
-```
-</details>
+| Level | Description |
+|---|---|
+| Entity | Represents a person, user, or other identifiable object. |
+| Process | Represents an AI agent, application, or LLM interaction. |
+| Session | Groups related interactions between an entity, process, and LLM. |
 
-<details>
-<summary><b>Python SDK</b></summary>
+### Advanced Memory Augmentation
 
-```python
-mem.attribution(entity_id="12345", process_id="my-ai-bot")
-```
-</details>
+Memori enhances stored memories through structured information extraction.
 
-## Session Management
+It supports the following memory categories:
 
-Memori uses sessions to group your LLM interactions together. For example, if you have an agent that executes multiple steps you want those to be recorded in a single session.
+- Attributes
+- Events
+- Facts
+- People
+- Preferences
+- Relationships
+- Rules
+- Skills
 
-By default, Memori handles setting the session for you but you can start a new session or override the session by executing the following:
+This allows agents to build contextual knowledge about users, projects, and their own execution history.
 
-<details>
-<summary><b>TypeScript SDK</b></summary>
+**Important:** Proper entity and process attribution is required for Memori to associate interactions with the correct memory context.
 
-```typescript
-mem.resetSession();
-// or
-mem.setSession(sessionId);
-```
-</details>
+## 🤖 Supported LLM Providers
 
-<details>
-<summary><b>Python SDK</b></summary>
+Memori supports the following LLM providers:
 
-```python
-mem.new_session()
-# or
-mem.set_session(session_id)
-```
-</details>
-
-## Supported LLMs
-
+- OpenAI (Chat Completions and Responses API)
 - Anthropic
-- Bedrock
+- Amazon Bedrock
 - DeepSeek
-- Gemini
+- Google Gemini
 - Grok (xAI)
-- OpenAI (Chat Completions & Responses API)
 
-_(unstreamed, streamed, synchronous and asynchronous)_
+It supports synchronous, asynchronous, streamed, and unstreamed interactions.
 
-## Supported Frameworks
+## 🛠️ Supported Frameworks
 
 - Agno
 - LangChain
 - Pydantic AI
 
-## Supported Platforms
+## 🌐 Supported Platforms
 
 - DeepSeek
 - Nebius AI Studio
 
-## Examples
+## 💻 Command Line Interface (CLI)
 
-For more examples and demos, check out the [Memori Cookbook](https://github.com/MemoriLabs/memori-cookbook).
+Memori provides a unified CLI for managing accounts, API keys, and quotas.
 
-## Memori Advanced Augmentation
-
-Memories are tracked at several different levels:
-
-- **entity**: think person, place, or thing; like a user
-- **process**: think your agent, LLM interaction or program
-- **session**: the current interactions between the entity, process and the LLM
-
-[Memori's Advanced Augmentation](docs/memori-cloud/concepts/advanced-augmentation.mdx) enhances memories at each of these levels with:
-
-- attributes
-- events
-- facts
-- people
-- preferences
-- relationships
-- rules
-- skills
-
-Memori knows who your user is, what tasks your agent handles and creates unparalleled context between the two. Augmentation occurs in the background incurring no latency.
-
-By default, Memori Advanced Augmentation is available without an account but rate-limited. When you need increased limits, [sign up for Memori Advanced Augmentation](https://app.memorilabs.ai/signup) or use the Memori CLI:
+**Run the CLI:**
 
 ```bash
-# Install the CLI via pip to manage your account
+python -m memori
+```
+
+### Sign Up for Advanced Augmentation
+
+```bash
 python -m memori sign-up <email_address>
 ```
 
-Memori Advanced Augmentation is always free for developers!
-
-Once you've obtained an API key, set the following environment variable (used by both Python and TypeScript SDKs):
-
-```bash
-export MEMORI_API_KEY=[api_key]
-```
-
-The Memori CLI uses your exported environment first, then fills missing values from a `.env` file in the directory where you run the command.
-
-## Managing Your Quota
-
-At any time, you can check your quota using the Memori CLI (works for both SDKs):
+### Check Your Usage Quota
 
 ```bash
 python -m memori quota
 ```
 
-Or by checking your account at [https://app.memorilabs.ai/](https://app.memorilabs.ai/). If you have reached your IP address quota, sign up and get an API key for increased limits.
-
-If your API key exceeds its quota limits, we will email you and let you know.
-
-## Command Line Interface (CLI)
-
-The Memori CLI is the unified tool for managing your account, keys, and quotas across all SDKs. To use it, execute the following from the command line:
+### Configure Your API Key
 
 ```bash
-# Requires Python installed
-python -m memori
+export MEMORI_API_KEY=your_api_key
 ```
 
-This will display a menu of the available options. For more information about what you can do with the Memori CLI, please reference [Command Line Interface](docs/memori-byodb/concepts/cli-quickstart.mdx).
+The CLI checks environment variables first and then uses the `.env` file in the current directory for missing configuration values.
 
-## Contributing
+**Note:** Memori Advanced Augmentation is available free for developers, subject to usage limits. API keys provide increased quota limits.
 
-We welcome contributions from the community! Please see our [Contributing Guidelines](https://github.com/MemoriLabs/Memori/blob/main/CONTRIBUTING.md) for details on:
+## 📚 Examples and Resources
 
-- Setting up your development environment
-- Code style and standards
-- Submitting pull requests
-- Reporting issues
+Explore additional examples and implementation guides through the Memori Cookbook.
+
+- [Official Documentation](https://memorilabs.ai/docs/)
+- [Memori Cloud](https://app.memorilabs.ai/)
+- [Memori BYODB](https://memorilabs.ai/docs/memori-byodb/)
+- [GitHub Repository](https://github.com/MemoriLabs/Memori)
+- [Discord Community](https://discord.com/)
+- [Issue Tracker](https://github.com/MemoriLabs/Memori/issues)
+
+## 🏢 Memori Enterprise
+
+Memori Enterprise is designed for organizations running production AI agents, especially high-volume workflows such as software development lifecycle (SDLC) automation.
+
+### Enterprise Use Case
+
+A major project management platform integrated Memori into its QA automation workflow to solve session amnesia and reduce repeated tool calls.
+
+The reported results included:
+
+- **$2.1 million in annual token-cost savings** from one QA automation workflow.
+- Improved agent accuracy.
+- Reduced execution latency.
+- Reduced human review requirements.
+
+The deployment used a secure private VPC environment.
+
+For enterprise inquiries, contact:
+
+**Email:** hello@memorilabs.ai
+
+## 🤝 Contributing
+
+Contributions from the open-source community are welcome!
+
+You can contribute by:
+
+- Improving documentation.
+- Reporting bugs.
+- Suggesting new features.
+- Improving existing integrations.
+- Submitting pull requests.
+
+Please refer to the repository's Contributing Guidelines before submitting changes.
+
+## 📄 License
+
+Memori is licensed under the **Apache License 2.0**.
+
+See the [LICENSE](LICENSE) file for more information.
 
 ---
 
-## Support
-
-- [**Memori Cloud Documentation**](https://memorilabs.ai/docs/memori-cloud)
-- [**Memori BYODB Documentation**](https://memorilabs.ai/docs/memori-byodb)
-- [**Discord**](https://discord.gg/FpytKAxnFb)
-- [**Issues**](https://github.com/MemoriLabs/Memori/issues)
----
-
-## Memori Enterprise
-
-Memori Enterprise is built for any enterprise running production agents, particularly high-volume ones such as internal SDLC.
-
-Recently, a major project management platform automating QA with AI agents faced severe inefficiency as its agents suffered from session amnesia, repeatedly burning excessive tool calls.
-
-By integrating Memori's agent-native memory layer in a secure private VPC, the platform captured execution traces to stop redundant discoveries and improve run over run.
-
-This deployment delivered:
-- $2.1M/year reduction in token spend on just one QA automation workflow
-- Material soft ROI including increases in accuracy, reduction in latency, and reduction in human in the loop review
-
-Following this success, this enterprise has already identified four additional high-priority agentic workflows for Memori integration.
-
-Please email us at hello@memorilabs.ai if you'd like a preview.
-
----
-
-## License
-
-Apache 2.0 - see [LICENSE](https://github.com/MemoriLabs/Memori/blob/main/LICENSE)
+<p align="center">
+  **Built for AI agents that remember, learn, and improve over time.**
+</p>
